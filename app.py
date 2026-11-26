@@ -4,9 +4,9 @@ import streamlit as st
 st.set_page_config(
     page_title="Jadwal RT Ku",
     page_icon="🏡",
-    layout="wide"
+    layout="wide",
+    initial_sidebar_state="expanded"
 )
-
 # Warna tampilan
 st.markdown("""
 <style>
