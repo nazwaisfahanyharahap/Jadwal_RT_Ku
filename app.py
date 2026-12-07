@@ -1,37 +1,13 @@
 
 import streamlit as st
 
+# Pengaturan halaman
 st.set_page_config(
     page_title="Jadwal RT Ku",
     page_icon="🏡",
     layout="wide",
     initial_sidebar_state="expanded"
 )
-# Warna tampilan
-st.markdown("""
-<style>
-.stApp {
-    background-color: #F0F7FF;
-}
-[data-testid="stSidebar"] {
-    background-color: #DCEEFF;
-}
-.judul {
-    background-color: #D6E9FF;
-    padding: 25px;
-    border-radius: 15px;
-    text-align: center;
-    color: #315B85;
-}
-.kartu {
-    background-color: white;
-    padding: 18px;
-    border-radius: 12px;
-    margin-bottom: 12px;
-    border: 1px solid #D6E9FF;
-}
-</style>
-""", unsafe_allow_html=True)
 
 # Data kegiatan
 kegiatan = [
@@ -73,18 +49,17 @@ menu = st.sidebar.radio(
     ["Beranda", "Jadwal Kegiatan", "Gotong Royong", "Jadwal Ronda"]
 )
 
-# Beranda
+# ==================================================
+# BAGIAN 1 - BERANDA
+# ==================================================
+
 if menu == "Beranda":
 
-    st.markdown("""
-    <div class="judul">
-        <h1>🏡 JADWAL RT KU</h1>
-        <p>Informasi Kegiatan dan Jadwal Warga</p>
-        <h3>Desember 2026</h3>
-    </div>
-    """, unsafe_allow_html=True)
+    st.title("🏡 JADWAL RT KU")
+    st.subheader("Informasi Kegiatan dan Jadwal Warga")
+    st.header("Desember 2026")
 
-    st.write("")
+    st.divider()
 
     st.subheader("Selamat Datang!")
     st.write(
@@ -99,49 +74,61 @@ if menu == "Beranda":
     kolom2.metric("Kelompok Ronda", "7")
     kolom3.metric("Petugas Ronda", "21")
 
+    st.divider()
+
     st.subheader("Informasi Kegiatan")
 
-    st.markdown("""
-    <div class="kartu">🏥 <b>Posyandu</b><br>2 Desember 2026</div>
-    <div class="kartu">📖 <b>Pengajian</b><br>Setiap Sabtu</div>
-    <div class="kartu">🤸 <b>Senam Bersama</b><br>Setiap Minggu sore</div>
-    <div class="kartu">🧹 <b>Gotong Royong</b><br>27 Desember 2026</div>
-    <div class="kartu">🌙 <b>Ronda Malam</b><br>Setiap malam</div>
-    """, unsafe_allow_html=True)
+    st.info("🏥 Posyandu - 2 Desember 2026")
+    st.info("📖 Pengajian - Setiap Sabtu")
+    st.info("🤸 Senam Bersama - Setiap Minggu sore")
+    st.info("🧹 Gotong Royong - 27 Desember 2026")
+    st.info("🌙 Ronda Malam - Setiap malam")
 
-# Jadwal kegiatan
+
+# ==================================================
+# BAGIAN 2 - JADWAL KEGIATAN
+# ==================================================
+
 elif menu == "Jadwal Kegiatan":
 
     st.title("📅 Jadwal Kegiatan Warga")
     st.write("Seluruh kegiatan bulan Desember 2026.")
 
     for data in kegiatan:
-        st.markdown(f"""
-        <div class="kartu">
-            <h3>{data[2]}</h3>
-            <b>{data[0]} 2026 ({data[1]})</b><br>
-            Waktu: {data[3]} WIB<br>
-            Tempat: {data[4]}
-        </div>
-        """, unsafe_allow_html=True)
 
-# Gotong royong
+        with st.container(border=True):
+
+            st.subheader(data[2])
+            st.write(f"{data[0]} 2026 ({data[1]})")
+            st.write(f"Waktu: {data[3]} WIB")
+            st.write(f"Tempat: {data[4]}")
+
+
+# ==================================================
+# BAGIAN 3 - GOTONG ROYONG
+# ==================================================
+
 elif menu == "Gotong Royong":
 
     st.title("🧹 Jadwal Gotong Royong")
     st.write("Kegiatan kerja bakti bersama warga.")
 
-    st.markdown(f"""
-    <div class="kartu">
-        <h3>Kerja Bakti Lingkungan RT</h3>
-        Tanggal: {gotong_royong["hari"]}, {gotong_royong["tanggal"]}<br>
-        Waktu: {gotong_royong["waktu"]}<br>
-        Tempat: {gotong_royong["tempat"]}<br>
-        Kegiatan: {gotong_royong["kegiatan"]}
-    </div>
-    """, unsafe_allow_html=True)
+    with st.container(border=True):
 
-# Jadwal ronda
+        st.subheader("Kerja Bakti Lingkungan RT")
+        st.write(
+            f"Tanggal: {gotong_royong['hari']}, "
+            f"{gotong_royong['tanggal']}"
+        )
+        st.write(f"Waktu: {gotong_royong['waktu']}")
+        st.write(f"Tempat: {gotong_royong['tempat']}")
+        st.write(f"Kegiatan: {gotong_royong['kegiatan']}")
+
+
+# ==================================================
+# BAGIAN 4 - JADWAL RONDA
+# ==================================================
+
 elif menu == "Jadwal Ronda":
 
     st.title("🌙 Jadwal Ronda Malam")
@@ -149,12 +136,14 @@ elif menu == "Jadwal Ronda":
     st.write("Setiap kelompok terdiri dari tiga orang.")
 
     for data in ronda:
-        st.markdown(f"""
-        <div class="kartu">
-            <h3>{data[0]}</h3>
-            <b>Petugas:</b> {data[1]}<br>
-            <b>Tanggal bertugas:</b> {data[2]} Desember 2026
-        </div>
-        """, unsafe_allow_html=True)
 
-    st.caption("Terima kasih kepada warga yang bertugas menjaga keamanan lingkungan.")
+        with st.container(border=True):
+
+            st.subheader(data[0])
+            st.write(f"Petugas: {data[1]}")
+            st.write(f"Tanggal bertugas: {data[2]} Desember 2026")
+
+    st.caption(
+        "Terima kasih kepada warga yang bertugas "
+        "menjaga keamanan lingkungan."
+    )
